@@ -115,3 +115,31 @@ curl http://localhost:8080/message
 - Add profile-specific files (`demo-dev.properties`, `demo-prod.properties`) in `config-server/config/`.
 - Add Spring Boot Actuator health/readiness checks to both services.
 - Add integration tests that assert `/message` behavior with and without Config Server.
+
+
+## 8) Code-Level Documentation Added
+
+To make maintenance easier, inline JavaDoc comments are now included in:
+- `config-server/src/main/java/com/example/config_server/ConfigServerApplication.java`
+- `demo/src/main/java/com/example/demo/MessageController.java`
+- `demo/src/test/java/com/example/demo/MessageControllerWebTest.java`
+
+These comments explain what each class does, where configuration values come from, and what the test is validating.
+
+## 9) Test Cases Covered
+
+### Existing
+- `ConfigServerApplicationTests#contextLoads` checks Config Server context startup.
+- `DemoApplicationTests#contextLoads` checks Demo application context startup.
+
+### Added
+- `MessageControllerWebTest#messageEndpointReturnsConfiguredProperty`
+  - Starts Spring test context with `demo.message=Hello from test case`.
+  - Calls `GET /message` through `MockMvc`.
+  - Verifies HTTP `200 OK` and exact response body.
+
+### Run tests
+```bash
+cd config-server && ./mvnw test
+cd ../demo && ./mvnw test
+```
